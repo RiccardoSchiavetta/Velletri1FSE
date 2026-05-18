@@ -2,29 +2,25 @@ import { createClient } from '@supabase/supabase-js';
 
 export default async function handler(req, res) {
   const supabaseUrl = process.env.VITE_SUPABASE_URL;
-  const supabaseKey = process.env.VITE_SUPABASE_ANON_KEY;
+  const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-  if (!supabaseUrl || !supabaseKey) {
+  if (!supabaseUrl || !supabaseServiceKey) {
     return res.status(500).json({ error: 'Variabili d\'ambiente mancanti' });
   }
 
-  const supabase = createClient(supabaseUrl, supabaseKey);
+  const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
   try {
-    // Tentiamo la lettura su una tua tabella.
-    const { error } = await supabase
+  
+    const { data, error } = await supabase
       .from('contact_requests') 
       .select('id')
       .limit(1);
 
-    // Se ci blocca per privacy, va bene lo stesso: abbiamo comunque contattato il server!
-    if (error) {
-        console.log("Risposta dal DB (avviso di sicurezza ignorato):", error.message);
-    }
+    if (error) throw error;
 
-    // Rispondiamo con un 200 OK a Vercel in ogni caso
-    res.status(200).json({ status: 'Ping inviato! Database contattato con successo.' });
+    res.status(200).json({ status: 'Ping infallibile completato! Database attivo.', data });
   } catch (error) {
-    res.status(500).json({ status: 'Errore generico', error: error.message });
+    res.status(500).json({ status: 'Errore nel ping', error: error.message });
   }
 }
