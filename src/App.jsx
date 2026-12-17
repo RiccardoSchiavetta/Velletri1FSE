@@ -11,6 +11,9 @@ import Coccinelle from "./pages/Coccinelle";
 import Guide from "./pages/Guide";
 import Scolte from "./pages/Scolte";
 import ChiSiamo from "./pages/ChiSiamo";
+import Privacy from "./pages/Privacy";
+
+
 
 export default function App() {
   return (
@@ -27,6 +30,7 @@ export default function App() {
           <Route path="/guide" element={<Guide />} />
           <Route path="/scolte" element={<Scolte />} />
           <Route path="/chisiamo" element={<ChiSiamo />} />
+          <Route path="/privacy" element={<Privacy />} />
         </Routes>
       </Layout>
     </Router>

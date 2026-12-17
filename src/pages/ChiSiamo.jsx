@@ -2,16 +2,19 @@ import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { User, Users, Shield, Award, Heart } from 'lucide-react';
 
+const initials = (name) =>
+  name.split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase();
+
 export default function ChiSiamo() {
   const staff = [
-    { name: "Alessandra Skof", role: "Capo Gruppo", avatar: "https://placehold.co/100x100/E2E8F0/4A5568?text=AS" },
-    { name: "Gaetano Ventura", role: "Aiuto Capo Gruppo", avatar: "https://placehold.co/100x100/E2E8F0/4A5568?text=GV" },
-    { name: "Marco Molteni", role: "Akela", avatar: "https://placehold.co/100x100/E2E8F0/4A5568?text=MM" },
-    { name: "Elisa Cianfarani", role: "Capo Cerchio", avatar: "https://placehold.co/100x100/E2E8F0/4A5568?text=EC" },
-    { name: "Gabrile Castrichella", role: "Capo Riparto Esploratori", avatar: "https://placehold.co/100x100/E2E8F0/4A5568?text=GC" },
-    { name: "Sara Giuliano", role: "Capo Riparto Guide", avatar: "https://placehold.co/100x100/E2E8F0/4A5568?text=SG" },
-    { name: "Simone Sabbatini", role: "Capo Clan", avatar: "https://placehold.co/100x100/E2E8F0/4A5568?text=SS" },
-    { name: "Camilla Mattoccia", role: "Capo Fuoco", avatar: "https://placehold.co/100x100/E2E8F0/4A5568?text=CM" },
+    { name: "Alessandra Skof", role: "Capo Gruppo" },
+    { name: "Gaetano Ventura", role: "Aiuto Capo Gruppo" },
+    { name: "Marco Molteni", role: "Akela" },
+    { name: "Elisa Cianfarani", role: "Capo Cerchio" },
+    { name: "Gabriele Castrichella", role: "Capo Riparto Esploratori" },
+    { name: "Sara Giuliano", role: "Capo Riparto Guide" },
+    { name: "Simone Sabbatini", role: "Capo Clan" },
+    { name: "Camilla Mattoccia", role: "Capo Fuoco" },
   ];
 
   return (
@@ -47,11 +50,12 @@ export default function ChiSiamo() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {staff.map((capo) => (
               <div key={capo.name} className="text-center flex flex-col items-center">
-                <img
-                  src={capo.avatar}
-                  alt={`Foto di ${capo.name}`}
-                  className="w-32 h-32 rounded-full mb-4 shadow-lg border-4 border-white"
-                />
+                <div
+                  className="w-32 h-32 rounded-full mb-4 shadow-lg border-4 border-white bg-gradient-to-br from-[#2d5016] to-[#4ade80] flex items-center justify-center text-white text-3xl font-bold"
+                  aria-hidden="true"
+                >
+                  {initials(capo.name)}
+                </div>
                 <h3 className="text-xl font-bold text-[#2d5016]">{capo.name}</h3>
                 <p className="text-gray-600">{capo.role}</p>
               </div>

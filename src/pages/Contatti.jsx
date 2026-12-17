@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, Heart } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function Contatti() {
   const [formData, setFormData] = useState({
@@ -193,9 +194,12 @@ export default function Contatti() {
                       required
                       value={formData.message}
                       onChange={(e) => handleInputChange("message", e.target.value)}
-                      placeholder="Descrici le tue domande o richieste specifiche..."
+                      placeholder="Descrivici le tue domande o richieste specifiche..."
                       className="border-2 focus:border-[#4ade80] rounded-xl min-h-32"
                     />
+                    <p className="text-xs text-gray-500 mt-2">
+                      Non inserire dati sulla salute o altri dati sensibili.
+                    </p>
                   </div>
 
                   <Button
@@ -215,6 +219,11 @@ export default function Contatti() {
                       </>
                     )}
                   </Button>
+
+                  <p className="text-sm text-gray-500 text-center">
+                    Il modulo va compilato da un genitore o tutore. Leggi l'{" "}
+                    <Link to="/privacy" className="underline text-[#15803d]">informativa privacy</Link>.
+                  </p>
                 </form>
               </CardContent>
             </Card>

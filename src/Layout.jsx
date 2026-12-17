@@ -15,7 +15,6 @@ export default function Layout({ children, currentPageName }) {
   const location = useLocation();
 
   useEffect(() => {
-    // Scroll to top on page change, except for hash links on the same page
     if (!location.hash) {
       window.scrollTo(0, 0);
     }
@@ -182,6 +181,9 @@ export default function Layout({ children, currentPageName }) {
                 <a href="https://www.fse.it" target="_blank" rel="noopener noreferrer" className="block text-[#d4b896] hover:text-white transition-colors">
                   FSE Italia
                 </a>
+                <Link to={createPageUrl("Privacy")} className="block text-[#d4b896] hover:text-white transition-colors">
+                  Informativa Privacy
+                </Link>
               </div>
             </div>
 
